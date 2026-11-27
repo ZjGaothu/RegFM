@@ -23,9 +23,27 @@ Download the checkpoint from the Hub, then point `--cis_model_name_or_path`, `--
 
 ## Installation
 
+### Software and OS
+
+- Ubuntu 26.04 LTS
 - Python 3.11
-- CUDA 11.8 (for the PyTorch build below)
-- torch 2.2.2 (CUDA 11.8), tokenizers 0.15.2, plus numpy, tqdm, sentencepiece, sacremoses, filelock, requests, boto3, huggingface_hub; tensorboard if you want training logs
+- NVIDIA CUDA 11.8 and cuDNN 12
+- PyTorch 2.2.2, tokenizers 0.15.2, huggingface_hub, numpy, tqdm, sentencepiece, sacremoses, filelock, requests, boto3; tensorboard is optional for training logs
+- the vendored `transformers` under `src/transformers` (installed with `pip install -e .`)
+
+The software targets Ubuntu 26.04 LTS with NVIDIA RTX A6000 GPU support. No additional OS-specific configuration is required beyond a functional CUDA environment.
+
+### Tested versions
+
+Ubuntu 26.04 LTS, Python 3.11.8, PyTorch 2.2.2, NVIDIA cuDNN 12, transformers 4.36.0.
+
+### Hardware
+
+No non-standard hardware is required. Inference and demos run on a conventional NVIDIA GPU.
+
+### Install time
+
+`pip install -e .` typically completes within a few minutes on a standard desktop, depending on network bandwidth. The first `RegFM.from_pretrained` call additionally downloads the checkpoint (~1.2 GB) and tokenizers.
 
 ```bash
 pip install -e .
@@ -36,6 +54,10 @@ This also installs the local `transformers` under `src/transformers` — `import
 ```bash
 pip install git+https://github.com/ZjGaothu/RegFM.git
 ```
+
+### Demo runtime
+
+Once the weights are cached, a single-query / one-batch forward pass is on the order of a few seconds. The first call is slower because of the download and CUDA warmup.
 
 ## Inference
 
